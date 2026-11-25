@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0
+
+- **Use better quality materials you own:** when an order needs a material you'd have to buy, and you already have a better quality of it (gold Eversinging Dust instead of silver, for example), the order's tooltip now shows the profit if you used yours. Turn on **Use better quality materials I own** in the options and the cards, the queue and the Craft button use them, lowest quality you own first. Better materials never lower the quality you reach.
+- **Move the Card view button:** if another addon uses the space beside the order tabs, choose **In the top bar** under Card view button in the options, or Shift-drag the button anywhere on the window. Shift-right-click puts it back.
+
 ## 0.8.1
 
 - **Alts' orders on the minimap button:** hover it to see the three characters with the most profitable patron orders waiting (which profession, how many you can craft, the profit), and how many good orders expire within a day across all your characters. `/pp alts` still has the full list.

@@ -24,6 +24,12 @@ local DEFAULTS = {
         showCopper = false,
         -- Count materials you own as free instead of at market value.
         ownedFree = false,
+        -- Swap materials you'd buy for a better quality of them you own.
+        useBetterOwned = false,
+        -- The Card view / Classic list button: "tabs" beside the order type
+        -- tabs or "top" in the window's top bar; togglePos is where it was
+        -- Shift-dragged to ({ x, y } from the window's top left), nil if not.
+        togglePlace = "tabs",
         -- Time left turns amber under this many hours.
         soonHours = 6,
         -- Values panel: gold per concentration point (0 = not counted), and

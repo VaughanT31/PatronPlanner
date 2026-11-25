@@ -443,6 +443,7 @@ function Card:ShowTooltip()
         elseif item.have and item.have > 0 then
             name = name .. " " .. Util.Paint(item.have >= item.count and "green" or "amber", L.TIP_HAVE:format(item.have))
         end
+        if item.upgraded then name = name .. " " .. Util.Paint("blue", L.TIP_UPGRADED_ROW) end
         GameTooltip:AddDoubleLine(name, item.price and Util.Money(item.price, full) or Util.Paint("grey", L.TIP_NO_PRICE),
             1, 1, 1, 1, 1, 1)
     end
@@ -450,6 +451,18 @@ function Card:ShowTooltip()
     if rec.buyCost and rec.cost and rec.buyCost < rec.cost then
         GameTooltip:AddDoubleLine(L.TIP_TO_BUY, Util.Money(rec.buyCost, full), 1, 0.82, 0, 1, 1, 1)
         GameTooltip:AddLine(ns.db.settings.ownedFree and L.TIP_OWNED_FREE or L.TIP_OWNED_VALUED, 0.6, 0.6, 0.6, true)
+    end
+    -- Better quality materials you own: the profit the other way.
+    local function Signed(value)
+        local color = value < 0 and "red" or "green"
+        return Util.Paint(color, (value > 0 and "+" or "") .. Util.Money(value, full))
+    end
+    if rec.upgraded then
+        GameTooltip:AddLine(L.TIP_UPGRADED, 0.4, 0.75, 1, true)
+        if rec.otherProfit then GameTooltip:AddLine(L.TIP_UPGRADED_DIFF:format(Signed(rec.otherProfit)), 0.6, 0.6, 0.6, true) end
+    elseif rec.canUpgrade then
+        GameTooltip:AddLine(L.TIP_CAN_UPGRADE, 0.4, 0.75, 1, true)
+        if rec.otherProfit then GameTooltip:AddLine(L.TIP_CAN_UPGRADE_DIFF:format(Signed(rec.otherProfit)), 0.6, 0.6, 0.6, true) end
     end
     if rec.concWorth then
         local points = rec.concAvg or rec.concCost

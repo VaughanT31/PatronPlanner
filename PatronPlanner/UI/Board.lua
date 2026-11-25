@@ -279,13 +279,44 @@ function Board:Build(list)
     self.empty:SetPoint("TOP", scroll, "TOP", 0, -40)
 end
 
--- The Cards / Classic switch, beside the order type tabs. Only on the
--- Patron tab.
+-- The Cards / Classic switch. Only on the Patron tab. It sits beside the
+-- order type tabs, or in the window's top bar (option), where other addons
+-- don't put their buttons. Shift-drag moves it anywhere on the window and
+-- Shift-right-click puts it back.
 function Board:BuildToggle(page)
     local button = CreateFrame("Button", nil, page.BrowseFrame, "UIPanelButtonTemplate")
     button:SetSize(110, 22)
-    button:SetPoint("LEFT", page.BrowseFrame.PersonalOrdersButton, "RIGHT", 12, 0)
-    button:SetScript("OnClick", function()
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    button:SetMovable(true)
+    button:RegisterForDrag("LeftButton")
+    button:SetScript("OnDragStart", function(self)
+        if not IsShiftKeyDown() then return end
+        self.dragged = true
+        self:StartMoving()
+    end)
+    button:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local window = ProfessionsFrame
+        if window and self:GetLeft() and window:GetLeft() then
+            ns.db.settings.togglePos = {
+                x = math.floor(self:GetLeft() - window:GetLeft() + 0.5),
+                y = math.floor(self:GetTop() - window:GetTop() + 0.5),
+            }
+        end
+        Board:PlaceToggle()
+    end)
+    button:SetScript("OnClick", function(self, mouse)
+        if self.dragged then
+            self.dragged = nil
+            return
+        end
+        if mouse == "RightButton" then
+            if IsShiftKeyDown() then
+                ns.db.settings.togglePos = nil
+                Board:PlaceToggle()
+            end
+            return
+        end
         ns.db.settings.classic = not ns.db.settings.classic
         Board:Decide(page:GetBrowseType())
     end)
@@ -293,15 +324,37 @@ function Board:BuildToggle(page)
         GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
         GameTooltip:AddLine(L.ADDON_TITLE, 1, 0.82, 0)
         GameTooltip:AddLine(Setting("classic") and L.TOGGLE_TO_CARDS_TIP or L.TOGGLE_TO_CLASSIC_TIP, 1, 1, 1, true)
+        GameTooltip:AddLine(L.TOGGLE_MOVE_TIP, 0.6, 0.6, 0.6, true)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", GameTooltip_Hide)
     self.toggle = button
+    self:PlaceToggle()
+end
+
+-- Puts the switch where the player chose: where it was Shift-dragged to,
+-- else the top bar or beside the order tabs.
+function Board:PlaceToggle()
+    local button, page = self.toggle, self.page
+    if not (button and page) then return end
+    local window = ProfessionsFrame
+    local pos = Setting("togglePos")
+    button:ClearAllPoints()
+    button:SetFrameLevel(math.max(button:GetFrameLevel(), (window and window:GetFrameLevel() or 0) + 20))
+    if type(pos) == "table" and window then
+        button:SetPoint("TOPLEFT", window, "TOPLEFT", pos.x or 0, pos.y or 0)
+    elseif Setting("togglePlace") == "top" and window then
+        -- Left of the maximise and close buttons in the title bar.
+        button:SetPoint("TOPRIGHT", window, "TOPRIGHT", -62, -1)
+    else
+        button:SetPoint("LEFT", page.BrowseFrame.PersonalOrdersButton, "RIGHT", 12, 0)
+    end
 end
 
 function Board:UpdateToggle()
     local page = self.page
     if not (page and self.toggle) then return end
+    self:PlaceToggle()
     self.toggle:SetShown(page.orderType ~= nil)
     self.toggle:SetText(Setting("classic") and L.TOGGLE_CARDS or L.TOGGLE_CLASSIC)
 end

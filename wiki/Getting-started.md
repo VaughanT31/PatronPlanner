@@ -21,7 +21,7 @@ There's no setup. For the gold columns you need a price addon: Auction Coach, Tr
 ![Patron orders as cards, with profit and quality reach](https://ctrlshiftzed.com/assets/img/shots/patron-cards.webp)
 *Patron orders as cards, with profit and quality reach*
 
-> Prefer Blizzard's list? Click the button beside the order tabs, or type `/patronplanner classic`. Switch back with `/patronplanner cards`.
+> Prefer Blizzard's list? Click the **Classic list** button beside the order tabs, or type `/patronplanner classic`. Switch back with `/patronplanner cards`. If another addon puts its button in the same spot, choose **In the top bar** under **Card view button** in the options, or Shift-drag the button anywhere on the window (Shift-right-click puts it back).
 
 ---
 

@@ -28,7 +28,15 @@ Retail (Midnight) only.
 
 **How do I go back to Blizzard's list?**
 
-Click the button beside the order tabs, or type `/patronplanner classic`.
+Click the **Classic list** button, beside the order tabs or in the top bar, or type `/patronplanner classic`.
+
+**Another addon's button covers the Card view button.**
+
+Choose **In the top bar** under **Card view button** in the options, or Shift-drag the button anywhere on the window. Shift-right-click puts it back.
+
+**An order wants a lower quality material than the one I have.**
+
+Hover the card: it says when you own a better quality and what the profit would be using it. Turn on **Use better quality materials I own** in the options to craft with yours.
 
 ---
 

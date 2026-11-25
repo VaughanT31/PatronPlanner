@@ -6,7 +6,9 @@ A World of Warcraft addon (Midnight, retail) that shows which crafting orders ar
 
 Queue the orders you want and work through them from one panel: claim, craft with the planned materials, hand in. The shopping list shows what the queue still needs and can send it to Auction Coach or Auctionator.
 
-The Alts button shows which of your characters has good patron orders waiting, as of when each one last opened the Patron tab. Hover the minimap button to see the best three without opening anything, and how many good orders expire within a day. When an order needs better materials, the cost and the craft use the cheapest mix of qualities that still reaches it.
+The Alts button shows which of your characters has good patron orders waiting, as of when each one last opened the Patron tab. Hover the minimap button to see the best three without opening anything, and how many good orders expire within a day. When an order needs better materials, the cost and the craft use the cheapest mix of qualities that still reaches it. If you own a better quality of something an order needs, its tooltip shows the profit using yours, and the option "Use better quality materials I own" makes the cards and the craft use it.
+
+The Card view / Classic list button sits beside the order tabs. If another addon uses that spot, move it to the top bar in the options, or Shift-drag it anywhere on the window.
 
 The Knowledge window shows what each of your professions can still earn this week, knowledge items waiting in your bags, the one-time treasures with waypoints, your unspent points, and every character at a glance.
 

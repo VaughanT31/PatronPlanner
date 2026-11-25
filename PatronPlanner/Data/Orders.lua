@@ -16,6 +16,15 @@
 --                       owned, quality, slot }, ... } you provide; have is
 --                       what's free for this order, held what the queue
 --                       has taken (Orders.ShareStock)
+--                   upgraded marks a row swapped for a better quality you own
+--     parts         the materials for each slot the plan uses: { { option,
+--                   count, upgraded }, ... } per slot, in slot order
+--     upgraded      true when the plan swaps in better quality materials you
+--                   own (option "Use better quality materials I own")
+--     canUpgrade    true when you own better quality of something you'd
+--                   otherwise buy, whether or not the option is on
+--     otherProfit   the profit the other way: without the swap when it's on,
+--                   with it when it's off (nil when the two are the same)
 --     cost          what the supply is worth, nil when nothing is priced
 --     buyCost       what the part you don't own costs
 --     fromStock     true when you own everything you'd supply
@@ -180,11 +189,12 @@ end
 -- Your materials for a craft at the lowest or highest quality, or a mix.
 -- Only materials that come in qualities go in: the game fills in the rest
 -- itself, and adding them makes its quality answer come back empty.
--- forCraft also adds the other required slots you fill (sparks).
-local function YourReagents(slots, high, forCraft)
+-- forCraft also adds the other required slots you fill (sparks). parts,
+-- when given, is the plan's own list per slot (rec.parts) instead of high.
+local function YourReagents(slots, high, forCraft, parts)
     local list = {}
-    for _, entry in ipairs(slots) do
-        for _, part in ipairs(Parts(entry, high)) do
+    for index, entry in ipairs(slots) do
+        for _, part in ipairs(parts and parts[index] or Parts(entry, high)) do
             if (IsBasic(entry.slot) and part.option.quality > 0) or (forCraft and not IsBasic(entry.slot)) then
                 list[#list + 1] = {
                     reagent = { itemID = part.option.reagent.itemID },
@@ -201,7 +211,7 @@ end
 -- Only materials that come in qualities, like YourReagents: the customer's
 -- Spark (every patron and personal order with one supplies it) made the
 -- game's answer come back empty. everything adds the rest of both.
-local function Reagents(order, slots, high, everything)
+local function Reagents(order, slots, high, everything, parts)
     local list = {}
     for _, reagent in ipairs(order.reagents or {}) do
         local info = reagent.reagentInfo
@@ -210,7 +220,7 @@ local function Reagents(order, slots, high, everything)
             list[#list + 1] = info
         end
     end
-    for _, item in ipairs(YourReagents(slots, high, everything)) do list[#list + 1] = item end
+    for _, item in ipairs(YourReagents(slots, high, everything, parts)) do list[#list + 1] = item end
     return list
 end
 
@@ -224,10 +234,10 @@ end
 -- Which quality a craft reaches with the low or high materials: asked with
 -- the quality materials only, then, when that comes back empty, with
 -- every material in.
-local function Operation(order, slots, high, concentration)
-    local info = Ask(order, Reagents(order, slots, high, false), concentration)
+local function Operation(order, slots, high, concentration, parts)
+    local info = Ask(order, Reagents(order, slots, high, false, parts), concentration)
     if info then return info end
-    return Ask(order, Reagents(order, slots, high, true), concentration)
+    return Ask(order, Reagents(order, slots, high, true, parts), concentration)
 end
 
 -- Ingenuity's chance (0 to 1) from the game's stat list, or 0.
@@ -308,6 +318,72 @@ end
 local function Materials(rec)
     local plan = rec.plan
     return plan and (plan.mix or plan.high) or false
+end
+
+-- Swaps what you'd have to buy for a better quality of the same material
+-- you already own: the quality you own that the plan uses goes in first,
+-- then the next quality up, and so on. Better materials never lower the
+-- quality a craft reaches, so the plan still holds. spare(itemID) says how
+-- many are still free, spare(itemID, n) takes n.
+local function Upgrade(entry, parts, spare)
+    if not IsBasic(entry.slot) or #entry.options < 2 then return parts end
+    local out = {}
+    local function Add(option, count, upgraded)
+        if count <= 0 then return end
+        for _, part in ipairs(out) do
+            if part.option == option then
+                part.count = part.count + count
+                part.upgraded = part.upgraded or upgraded
+                return
+            end
+        end
+        out[#out + 1] = { option = option, count = count, upgraded = upgraded }
+    end
+    for _, part in ipairs(parts) do
+        local itemID = part.option.reagent.itemID
+        local own = math.min(spare(itemID), part.count)
+        spare(itemID, own)
+        Add(part.option, own)
+        local short = part.count - own
+        local at = #entry.options
+        for i, option in ipairs(entry.options) do
+            if option == part.option then at = i end
+        end
+        for i = at + 1, #entry.options do
+            if short <= 0 then break end
+            local better = entry.options[i]
+            local take = math.min(spare(better.reagent.itemID), short)
+            spare(better.reagent.itemID, take)
+            Add(better, take, true)
+            short = short - take
+        end
+        Add(part.option, short)
+    end
+    return out
+end
+
+-- The materials per slot for the plan, with better quality you own swapped
+-- in when upgrade is true. Returns parts, whether anything was swapped.
+local function PlanParts(rec, slots, upgrade)
+    local materials = Materials(rec)
+    local used = {}
+    local function Spare(itemID, take)
+        if take then
+            used[itemID] = (used[itemID] or 0) + take
+            return
+        end
+        return math.max(0, Owned(itemID) - (used[itemID] or 0))
+    end
+    local list, swapped = {}, false
+    for index, entry in ipairs(slots) do
+        local parts = Parts(entry, materials)
+        if upgrade then
+            parts = Upgrade(entry, parts, Spare)
+            for _, part in ipairs(parts) do swapped = swapped or part.upgraded or false end
+        end
+        list[index] = parts
+    end
+    return list, swapped
 end
 
 -- Can the order reach its quality with cheap materials, with
@@ -417,36 +493,53 @@ local function Rewards(rec, order)
     end
 end
 
--- What you supply, priced at the quality the plan uses.
-local function Supply(rec, slots)
-    local materials = Materials(rec)
-    rec.supply = {}
-    local cost, priced = 0, false
-    for _, entry in ipairs(slots) do
-        for _, part in ipairs(Parts(entry, materials)) do
+-- Supply rows for a parts list, priced. Returns rows, cost (nil when
+-- nothing is priced), whether some prices were missing.
+local function SupplyRows(parts)
+    local rows, cost, priced, partial = {}, 0, false, false
+    for _, slotParts in ipairs(parts) do
+        for _, part in ipairs(slotParts) do
             local count, option = part.count, part.option
             local itemID = option.reagent.itemID
             local price = Pricing.Price(itemID)
-            rec.supply[#rec.supply + 1] = {
+            rows[#rows + 1] = {
                 itemID = itemID,
                 icon = C_Item.GetItemIconByID(itemID),
                 count = count,
                 name = ItemName(itemID),
                 quality = option.quality,
+                upgraded = part.upgraded,
                 each = price,
                 price = price and price * count,
             }
             if price then
                 cost, priced = cost + price * count, true
             elseif Pricing.Available() then
-                rec.partial = true
+                partial = true
             end
         end
     end
-    if #rec.supply == 0 then
-        rec.cost = 0
-    elseif priced then
-        rec.cost = cost
+    if #rows == 0 then return rows, 0, partial end
+    return rows, priced and cost or nil, partial
+end
+
+-- What you supply, priced at the quality the plan uses. Works out the other
+-- way too (with or without better quality you own swapped in), so the card
+-- can show the difference.
+local function Supply(rec, slots)
+    local plain = PlanParts(rec, slots, false)
+    local better, swapped = plain, false
+    if rec.learned then better, swapped = PlanParts(rec, slots, true) end
+    local useBetter = swapped and ns.db and ns.db.settings.useBetterOwned or false
+    rec.canUpgrade = swapped
+    rec.upgraded = useBetter
+    rec.parts = useBetter and better or plain
+    local partial
+    rec.supply, rec.cost, partial = SupplyRows(rec.parts)
+    if partial then rec.partial = true end
+    rec.otherSupply, rec.otherCost = nil, nil
+    if swapped then
+        rec.otherSupply, rec.otherCost = SupplyRows(useBetter and plain or better)
     end
 end
 
@@ -465,6 +558,16 @@ local function UseStock(rec, stockOf)
     end
     rec.fromStock = #rec.supply > 0 and allOwned
     if rec.cost then rec.buyCost = buyCost end
+    -- The other way's buy cost, with the same stock.
+    rec.otherBuyCost = nil
+    if rec.otherSupply and rec.otherCost then
+        local other = 0
+        for _, item in ipairs(rec.otherSupply) do
+            local have = math.max(0, math.min(stockOf(item.itemID), Owned(item.itemID)))
+            if item.each then other = other + item.each * (item.count - math.min(have, item.count)) end
+        end
+        rec.otherBuyCost = other
+    end
 end
 
 -- Profit and what follows from it.
@@ -473,9 +576,15 @@ local function UseMoney(rec)
     -- Materials you own count at their market value (you could sell them
     -- instead), unless the player chose to count them as free.
     local ownedFree = ns.db and ns.db.settings.ownedFree
+    rec.otherProfit = nil
     if Pricing.Available() then
         local spend = ownedFree and rec.buyCost or rec.cost
         if spend then rec.profit = rec.rewardValue - spend end
+        local otherSpend = ownedFree and rec.otherBuyCost or rec.otherCost
+        if rec.profit and otherSpend then
+            rec.otherProfit = rec.rewardValue - otherSpend
+            if rec.otherProfit == rec.profit then rec.otherProfit = nil end
+        end
     elseif #rec.supply == 0 then
         -- No price addon, but nothing to buy: the gold (and any reward the
         -- player gave a value) is the profit.
@@ -491,6 +600,7 @@ local function UseMoney(rec)
         if each then
             rec.concWorth = each * conc
             rec.profit = rec.profit - rec.concWorth
+            if rec.otherProfit then rec.otherProfit = rec.otherProfit - rec.concWorth end
         end
     end
     rec.reachable = rec.reach ~= "none" and rec.reach ~= "unlearned"
@@ -575,14 +685,14 @@ end
 -- The materials list to craft this order with its plan: only yours, the
 -- customer's are added by the game. Returns list, concentration.
 function Orders.CraftReagents(rec)
-    return YourReagents(rec.slots or {}, Materials(rec), true), rec.plan and rec.plan.conc or false
+    return YourReagents(rec.slots or {}, Materials(rec), true, rec.parts), rec.plan and rec.plan.conc or false
 end
 
 -- Does the plan still reach the quality right now? (Asked just before
 -- crafting, with the exact list that will be used.)
 function Orders.StillReaches(rec)
     if rec.need <= 1 then return true end
-    local info = Operation(rec.order, rec.slots or {}, Materials(rec), rec.plan and rec.plan.conc or false)
+    local info = Operation(rec.order, rec.slots or {}, Materials(rec), rec.plan and rec.plan.conc or false, rec.parts)
     -- Still no answer, either way: don't block the craft on that.
     -- The card already said "Not sure", and the game checks the craft itself.
     if not info then

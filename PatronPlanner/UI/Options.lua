@@ -71,10 +71,14 @@ end
 Header(L.OPT_PRICES)
 Dropdown("priceSource", L.OPT_SOURCE, L.OPT_SOURCE_TIP, "auto", SourceChoices)
 Checkbox("ownedFree", L.OPT_OWNED_FREE, L.OPT_OWNED_FREE_TIP, false)
+Checkbox("useBetterOwned", L.OPT_BETTER_OWNED, L.OPT_BETTER_OWNED_TIP, false)
 Checkbox("showCopper", L.OPT_COPPER, L.OPT_COPPER_TIP, false)
 
 Header(L.OPT_VIEW)
 Checkbox("classic", L.OPT_CLASSIC, L.OPT_CLASSIC_TIP, false)
+Dropdown("togglePlace", L.OPT_TOGGLE_PLACE, L.OPT_TOGGLE_PLACE_TIP, "tabs", function()
+    return { { "tabs", L.OPT_TOGGLE_TABS }, { "top", L.OPT_TOGGLE_TOP } }
+end)
 Slider("soonHours", L.OPT_SOON, L.OPT_SOON_TIP, 6, 2, 24, 1, function(hours) return L.OPT_HOURS:format(hours) end)
 Checkbox("minimapHidden", L.OPT_MINIMAP_HIDDEN, L.OPT_MINIMAP_HIDDEN_TIP, false)
 

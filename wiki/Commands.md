@@ -8,7 +8,7 @@ Patron Planner answers to `/patronplanner` and `/pp`. Push Planner also uses `/p
 |---|---|
 | `/patronplanner` | Help |
 | `/patronplanner cards` | Use the card view |
-| `/patronplanner classic` | Use Blizzard's list (or the button beside the order tabs) |
+| `/patronplanner classic` | Use Blizzard's list (or the Card view button, beside the order tabs or in the top bar) |
 | `/patronplanner queue` | Show or hide the order queue |
 | `/patronplanner shop` | The shopping list |
 | `/patronplanner knowledge` | Knowledge still to earn (or middle-click the minimap button) |
