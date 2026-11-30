@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- **Ready for 12.1.7:** marked as up to date for patch 12.1.7, so it loads without the out of date warning when the patch goes live.
+
 ## 0.9.0
 
 - **Use better quality materials you own:** when an order needs a material you'd have to buy, and you already have a better quality of it (gold Eversinging Dust instead of silver, for example), the order's tooltip now shows the profit if you used yours. Turn on **Use better quality materials I own** in the options and the cards, the queue and the Craft button use them, lowest quality you own first. Better materials never lower the quality you reach.
