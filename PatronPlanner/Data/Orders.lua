@@ -98,8 +98,16 @@ end
 
 -- How many you have in bags, bank, reagent bank and warband bank. The
 -- bank counts are the game's cache from your last bank visit.
+-- The warband bank counts unless Auction Coach's "Count the warband bank"
+-- is off (crafting orders don't always take materials from it).
+local function WarbandCounts()
+    if not (AuctionCoachAPI and AuctionCoachAPI.CountsWarbandBank) then return true end
+    local ok, counts = pcall(AuctionCoachAPI.CountsWarbandBank)
+    return not ok or counts ~= false
+end
+
 function Orders.Owned(itemID)
-    local ok, count = pcall(C_Item.GetItemCount, itemID, true, false, true, true)
+    local ok, count = pcall(C_Item.GetItemCount, itemID, true, false, true, WarbandCounts())
     return ok and count or 0
 end
 local Owned = Orders.Owned

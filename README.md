@@ -4,7 +4,7 @@ A World of Warcraft addon (Midnight, retail) that shows which crafting orders ar
 
 **New here?** The [wiki](wiki/Home.md) explains every feature step by step (also on the [website](https://ctrlshiftzed.com/wiki/patron-planner/)). Questions it doesn't answer: ask on [Discord](https://discord.gg/wz7fw6jM9Z).
 
-Queue the orders you want and work through them from one panel: claim, craft with the planned materials, hand in. The shopping list shows what the queue still needs and can send it to Auction Coach or Auctionator.
+Queue the orders you want and work through them from one panel: claim, craft with the planned materials, hand in. The shopping list shows what the queue still needs and can send it to Auction Coach or Auctionator. Turning off **Count the warband bank** in Auction Coach leaves the warband bank out of what Patron Planner counts as yours too.
 
 The Alts button shows which of your characters has good patron orders waiting, as of when each one last opened the Patron tab. Hover the minimap button to see the best three without opening anything, and how many good orders expire within a day. When an order needs better materials, the cost and the craft use the cheapest mix of qualities that still reaches it. If you own a better quality of something an order needs, its tooltip shows the profit using yours, and the option "Use better quality materials I own" makes the cards and the craft use it.
 

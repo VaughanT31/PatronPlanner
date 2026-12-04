@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2
+
+- **Warband bank:** if you turn off **Count the warband bank** in Auction Coach (1.8.5), Patron Planner leaves the warband bank out of what you own too, so orders, the shopping list and what it sends to Auction Coach count only materials your crafts can use.
+
 ## 0.9.1
 
 - **Ready for 12.1.7:** marked as up to date for patch 12.1.7, so it loads without the out of date warning when the patch goes live.
