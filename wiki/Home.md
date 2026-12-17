@@ -12,6 +12,7 @@ Also on the website: [Patron Planner wiki](https://ctrlshiftzed.com/wiki/patron-
 - [The order queue](The-order-queue.md): Queue the orders you want, then claim, craft and hand them in from one panel.
 - [Shopping list](Shopping-list.md): Everything your queued orders still need, counted once, with prices.
 - [Knowledge](Knowledge.md): What each profession can still earn this week, and every one-time treasure.
+- [Earnings and the weekly checklist](Earnings-and-the-weekly-checklist.md): What your orders made, week by week, and every character against the week's tasks.
 - [Prices and values](Prices-and-values.md): Where the gold numbers come from, and how to value concentration and Moxie.
 - [Commands](Commands.md): Every Patron Planner chat command.
 - [Questions and fixes](Questions-and-fixes.md): Answers to the things people ask most.

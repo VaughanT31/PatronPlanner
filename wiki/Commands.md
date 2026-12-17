@@ -12,6 +12,9 @@ Patron Planner answers to `/patronplanner` and `/pp`. Push Planner also uses `/p
 | `/patronplanner queue` | Show or hide the order queue |
 | `/patronplanner shop` | The shopping list |
 | `/patronplanner knowledge` | Knowledge still to earn (or middle-click the minimap button) |
+| `/patronplanner alts` | Orders on your other characters |
+| `/patronplanner earnings` | What your orders made (or Ctrl-click the minimap button) |
+| `/patronplanner checklist` | The weekly checklist for all your characters (or Alt-click the minimap button) |
 | `/patronplanner options` | The options (also Esc > Options > AddOns, or left-click the minimap button) |
 | `/patronplanner minimap` | Hide or show the minimap button |
 | `/patronplanner debug` | Debug messages for bug reports |

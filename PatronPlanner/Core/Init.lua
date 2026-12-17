@@ -5,6 +5,8 @@
 --     settings = { ... },        see DEFAULTS
 --     queues   = { ["Name-Realm"] = { ... } },   Data/Queue.lua
 --     knowledge = { child, chars },               Data/Knowledge.lua
+--     earnings  = { list },                       Data/Earnings.lua
+--     checklist = { tasks, done, hidden },        Data/Checklist.lua
 --   }
 
 local ADDON_NAME, ns = ...
@@ -50,6 +52,8 @@ local DEFAULTS = {
         -- Knowledge window: professions folded away, by base skill line.
         -- (kpPinned, kpHideDone and kpPos are set as the player uses it.)
         kpCollapsed = {},
+        -- One chat line each time an order is filled.
+        earningsChat = true,
         debug = false,
     },
     queues = {},
@@ -103,6 +107,10 @@ SlashCmdList.PATRONPLANNER = function(input)
         if ns.ShoppingList then ns.ShoppingList:Toggle() end
     elseif command == "alts" then
         if ns.AltOrdersWindow then ns.AltOrdersWindow:Toggle() end
+    elseif command == "earnings" or command == "earn" then
+        if ns.EarningsWindow then ns.EarningsWindow:Toggle() end
+    elseif command == "checklist" or command == "week" then
+        if ns.ChecklistWindow then ns.ChecklistWindow:Toggle() end
     elseif command == "knowledge" or command == "kp" then
         if ns.KnowledgeWindow then ns.KnowledgeWindow:Toggle() end
     elseif command == "kpscan" then

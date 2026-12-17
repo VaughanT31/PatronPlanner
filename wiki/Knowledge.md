@@ -36,6 +36,6 @@ Your unspent knowledge, the **catch-up** knowledge still available (it comes fro
 
 ---
 
-Previous: [Shopping list](Shopping-list.md) | [Wiki home](Home.md) | Next: [Prices and values](Prices-and-values.md)
+Previous: [Shopping list](Shopping-list.md) | [Wiki home](Home.md) | Next: [Earnings and the weekly checklist](Earnings-and-the-weekly-checklist.md)
 
 Didn't find your answer? Ask in the [CtrlShiftZed Discord](https://discord.gg/wz7fw6jM9Z).

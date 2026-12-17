@@ -12,6 +12,8 @@ The Card view / Classic list button sits beside the order tabs. If another addon
 
 The Knowledge window shows what each of your professions can still earn this week, knowledge items waiting in your bags, the one-time treasures with waypoints, your unspent points, and every character at a glance.
 
+Every order you fill is logged: the **Earnings** button (or `/pp earnings`) shows this week, last week or all time across all your characters, the last 8 weeks as bars, your best orders, rewards earned and weeks in a row. The **weekly checklist** (`/pp checklist`) puts your characters against the week's tasks: orders waiting, knowledge to earn and unspent points fill themselves in, and you can add your own weekly or daily tasks to tick.
+
 Prices come from whichever of these you have installed: Auction Coach, TradeSkillMaster or Auctionator. It works without them too, just without the gold columns.
 
 Get it on [CurseForge](https://www.curseforge.com/wow/addons/patron-planner-better-view-of-patron-orders). Bugs and ideas: [Discord](https://discord.gg/wz7fw6jM9Z).

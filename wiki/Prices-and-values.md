@@ -25,6 +25,6 @@ Either way, an order's tooltip says when you own a better quality of something i
 
 ---
 
-Previous: [Knowledge](Knowledge.md) | [Wiki home](Home.md) | Next: [Commands](Commands.md)
+Previous: [Earnings and the weekly checklist](Earnings-and-the-weekly-checklist.md) | [Wiki home](Home.md) | Next: [Commands](Commands.md)
 
 Didn't find your answer? Ask in the [CtrlShiftZed Discord](https://discord.gg/wz7fw6jM9Z).

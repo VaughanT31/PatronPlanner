@@ -78,9 +78,19 @@ function AltOrdersWindow:Build()
     frame.Empty:SetJustifyH("LEFT")
     frame.Empty:SetText(L.ALTS_EMPTY)
 
+    -- The weekly checklist for every character (UI/ChecklistWindow.lua).
+    local checklist = ns.EarningsWindow.Button(frame, function() if ns.ChecklistWindow then ns.ChecklistWindow:Toggle() end end)
+    checklist:SetLabel(L.ALTS_CHECKLIST)
+    checklist:SetPoint("BOTTOMRIGHT", -10, 8)
+    checklist:HookScript("OnEnter", function(button)
+        GameTooltip:SetOwner(button, "ANCHOR_TOP")
+        GameTooltip:AddLine(L.ALTS_CHECKLIST_TIP, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+
     frame.Note = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     frame.Note:SetPoint("BOTTOMLEFT", 12, 8)
-    frame.Note:SetPoint("BOTTOMRIGHT", -12, 8)
+    frame.Note:SetPoint("RIGHT", checklist, "LEFT", -8, 0)
     frame.Note:SetJustifyH("LEFT")
     frame.Note:SetText(L.ALTS_NOTE)
 

@@ -2,7 +2,7 @@
 ## Title: Patron Planner
 ## Notes: Shows which patron crafting orders are worth doing: cost, reward, profit and the quality you can reach.
 ## Author: CtrlShift_Zed
-## Version: 0.9.2
+## Version: 0.10.0
 ## Category: CtrlShift_Zed
 ## SavedVariables: PatronPlannerDB
 ## OptionalDeps: Blizzard_Professions, AuctionCoach, Auctionator, TradeSkillMaster, TrustCrafter
@@ -24,6 +24,8 @@ Data\Craft.lua
 Data\Shopping.lua
 Data\Knowledge.lua
 Data\AltOrders.lua
+Data\Earnings.lua
+Data\Checklist.lua
 
 UI\Card.lua
 UI\Board.lua
@@ -34,4 +36,6 @@ UI\QueuePanel.lua
 UI\ShoppingList.lua
 UI\KnowledgeWindow.lua
 UI\AltOrdersWindow.lua
+UI\EarningsWindow.lua
+UI\ChecklistWindow.lua
 UI\Minimap.lua

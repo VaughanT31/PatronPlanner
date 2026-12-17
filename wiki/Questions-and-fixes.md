@@ -22,6 +22,14 @@ Both addons use `/pp`. Use `/patronplanner` instead.
 
 Craft uses the materials planned for the order. Buy what the shopping list shows, and stand at your profession's crafting table.
 
+**My earnings are empty.**
+
+Only orders filled since you installed 0.10.0 are logged. Fill an order, from the queue or Blizzard's list, and it shows straight away.
+
+**A character shows a dash on the checklist.**
+
+It hasn't been seen yet. Log in on it once for the knowledge rows, and open its Patron tab once for the orders row.
+
 **Which game versions does it support?**
 
 Retail (Midnight) only.

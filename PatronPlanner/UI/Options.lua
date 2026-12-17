@@ -81,6 +81,7 @@ Dropdown("togglePlace", L.OPT_TOGGLE_PLACE, L.OPT_TOGGLE_PLACE_TIP, "tabs", func
 end)
 Slider("soonHours", L.OPT_SOON, L.OPT_SOON_TIP, 6, 2, 24, 1, function(hours) return L.OPT_HOURS:format(hours) end)
 Checkbox("minimapHidden", L.OPT_MINIMAP_HIDDEN, L.OPT_MINIMAP_HIDDEN_TIP, false)
+Checkbox("earningsChat", L.OPT_EARN_CHAT, L.OPT_EARN_CHAT_TIP, true)
 
 Settings.RegisterAddOnCategory(category)
 Options.category = category

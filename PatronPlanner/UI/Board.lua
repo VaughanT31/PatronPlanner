@@ -210,9 +210,23 @@ function Board:Build(list)
     end)
     self.altsButton:HookScript("OnLeave", GameTooltip_Hide)
 
+    -- What your orders made (UI/EarningsWindow.lua).
+    self.earningsButton = Chip(panel, function() if ns.EarningsWindow then ns.EarningsWindow:Toggle() end end)
+    self.earningsButton.accent = true
+    PixelUtil.SetPoint(self.earningsButton, "RIGHT", self.altsButton, "LEFT", -6, 0)
+    self.earningsButton:SetLabel(L.EARN_CHIP)
+    PaintChip(self.earningsButton)
+    self.earningsButton:HookScript("OnEnter", function(button)
+        GameTooltip:SetOwner(button, "ANCHOR_BOTTOM")
+        GameTooltip:AddLine(L.EARN_TITLE, 1, 0.82, 0)
+        GameTooltip:AddLine(L.EARN_CHIP_TIP, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    self.earningsButton:HookScript("OnLeave", GameTooltip_Hide)
+
     self.summary = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     self.summary:SetPoint("TOPLEFT", 10, -9)
-    self.summary:SetPoint("RIGHT", self.altsButton, "LEFT", -10, 0)
+    self.summary:SetPoint("RIGHT", self.earningsButton, "LEFT", -10, 0)
     self.summary:SetJustifyH("LEFT")
     self.summary:SetWordWrap(false)
 

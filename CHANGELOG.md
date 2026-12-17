@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0
+
+- **Earnings:** every crafting order you fill is now logged with what it paid and what the materials cost, on every character, whether you hand it in from the queue or Blizzard's list. The new **Earnings** button on the board (or `/pp earnings`, or Ctrl-click the minimap button) shows:
+  - this week, last week, the last 4 weeks or all time, for all your characters or the one you're on
+  - profit, orders filled, profit per order and commission, plus what the rewards were worth and the materials cost
+  - the last 8 weeks side by side as bars, with how many weeks in a row you've filled orders and your best week
+  - highlights: your best order, your top profession and characters, what you filled most, the order that cost you most, and the rewards you earned (knowledge, Moxie and the rest)
+  - every order, newest first, with its profit
+- One chat line after each order with its profit and this week's total, and a cheer the moment you pass your best week. Turn it off with **Earnings line in chat** in the options.
+- **Weekly checklist:** `/pp checklist`, the **Checklist** button in the Alts window, or Alt-click the minimap button. Your characters across the top, tasks down the side:
+  - three rows fill themselves: patron orders worth doing still waiting, weekly knowledge still to earn, and knowledge points not spent yet
+  - add your own tasks, weekly or daily, and click a cell to tick them for any character; they untick themselves at the reset
+  - right-click a row to move, remove or hide it, and a character's name to hide them
+- The minimap button's tooltip now shows this week's earnings and how much of the checklist is left on the character you're on.
+
 ## 0.9.2
 
 - **Warband bank:** if you turn off **Count the warband bank** in Auction Coach (1.8.5), Patron Planner leaves the warband bank out of what you own too, so orders, the shopping list and what it sends to Auction Coach count only materials your crafts can use.
